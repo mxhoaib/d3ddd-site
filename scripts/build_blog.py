@@ -12,7 +12,7 @@ os.chdir(ROOT)
 
 import markdown
 import site_search
-from contact_config import whatsapp_html, mail_link, social_links, business_node, analytics_snippet, sales_chat_css, sales_chat_js
+from contact_config import whatsapp_html, mail_link, social_links, business_node, analytics_snippet, head_scripts, sales_chat_css, sales_chat_js
 
 D = "https://d3ddd.com"
 EMAIL = "info@d3ddd.com"
@@ -140,7 +140,7 @@ def shell(title: str, desc: str, canonical: str, body: str, prefix: str, ld: lis
 <link rel="preload" href="{prefix}assets/style.css" as="style"><link rel="stylesheet" href="{prefix}assets/style.css">{sales_chat_css(prefix)}
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,500&display=swap" media="print" onload="this.media='all'">
 <script type="application/ld+json">{ld_json}</script>
-{GSC}{analytics_snippet()}{extra_head}</head><body>
+{GSC}{head_scripts()}{extra_head}</head><body>
 <a class="skip" href="#main">Skip to content</a>
 {topbar(prefix)}
 <header class="site-header"><a class="logo" href="{prefix}" aria-label="D3DDD – Dubai 3D Design &amp; Draft"><span>D3</span><strong>DDD</strong><small>Dubai 3D Design &amp; Draft</small></a>
