@@ -52,6 +52,15 @@ def analytics_snippet():
         "gtag('js',new Date());gtag('config',%s);</script>"
     ) % (aid, json.dumps(aid))
 
+# GitHub Pages has no server redirects. A URL path with "//" (an old duplicate link) reloads at the single-slash
+# URL before relative assets load. Canonical tags already name the single-slash URL for search engines.
+SLASH_FIX = ("<script>if(location.pathname.indexOf('//')>-1)location.replace("
+             "location.pathname.replace(/\\/{2,}/g,'/')+location.search+location.hash)</script>")
+
+def head_scripts():
+    """Inline // URL fix, then the GA4 tag (empty while ANALYTICS_ID is blank)."""
+    return SLASH_FIX + analytics_snippet()
+
 def mail_link(fallback_href, label=None, class_name="mail-link"):
     """Link whose address is assembled in assets/site.js from data-u and data-d.
     Until JS runs, it points at the enquiry form. noscript shows the obfuscated fallback.

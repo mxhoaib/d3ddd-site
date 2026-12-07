@@ -42,8 +42,8 @@ def _html(blocks):
 
 def _links(lang, here, root):
     en = lang == "en"
-    proj = lambda slug, title: _a(root("projects/%s/" % slug), title, en=not en)
-    blog = lambda slug, title: _a(root("blog/%s/" % slug), title, en=not en)
+    proj = lambda slug, title: _a(root("projects/%s/" % slug.strip("/")), title, en=not en)
+    blog = lambda slug, title: _a(root("blog/%s/" % slug.strip("/")), title, en=not en)
     return {
         "home": _a(here(""), "Home" if en else "الرئيسية"),
         "services": _a(here("services/"), "all services" if en else "كل الخدمات"),
@@ -328,6 +328,13 @@ def _service_en(slug, L):
             ("h", "Quantities that match the sheets"),
             ("p", "Architectural estimation here means measuring the drawings: bills of quantities, take-offs, material schedules and the bundles contractors send out for pricing. The numbers are taken from the plans, elevations and schedules, and the assumptions are written down. A quantity that cannot be seen on a drawing is marked as an assumption, not hidden inside a total."),
             ("p", "Stone quantities and slab layouts can sit inside a marble package or be measured on their own. Joinery, flooring, wall finishes and ceiling areas are measured when those drawings exist. The work is for contractors and estimators in Dubai, Abu Dhabi, Sharjah and the other emirates. It is quoted per package. There is no published rate per page or per square metre."),
+            ("h", "Quantity-only take-off or priced tender estimate"),
+            ("p", "These are two different jobs, and the enquiry should say which one you need."),
+            ("ul", [
+                "<strong>Quantity-only take-off (BOQ without rates).</strong> Measured quantities, units, the sheet each figure came from and the written assumptions. No rates and no totals. Use it when your own estimator, supplier or subcontractors will price the bill.",
+                "<strong>Priced tender estimate.</strong> The same measured bill with rates applied. Rates come from the supplier quotes or the rate basis you provide or agree in writing, and the source of each rate is noted. D3DDD does not publish or invent market rates, and a priced estimate is not a tender submission or a quotation from D3DDD.",
+            ]),
+            ("p", "Both are quoted per package after the drawings are reviewed. A quantity-only take-off is the smaller job; a priced estimate adds the rate build-up and its notes. The guide on %s covers the difference in more detail." % L["b_boqdiff"]),
             ("h", "Deliverables and formats"),
             ("ul", [
                 "A bill of quantities organised so a revision of the drawings can be compared with the previous issue.",

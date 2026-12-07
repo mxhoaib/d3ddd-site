@@ -15,7 +15,7 @@ index, services, marble, website-design, about, contact (enquiry form), thank-yo
    - Sign up on the site, then run the commented `update ... is_admin = true` line for your own email.
    - Add projects for clients from the Supabase Table Editor. Clients can only read their own rows, and only admins can write projects.
    - Until the keys are filled in, the portal runs in **DEMO mode**: data lives in browser localStorage, with a DEMO banner and sample rows.
-4. **Enquiry form:** works without a server. When a visitor submits it, their email app opens with a message to info@d3ddd.com already filled in, so it runs fine on GitHub Pages. The client portal links are hidden until Supabase is set up. Payments go through https://paypal.me/imshoi.
+4. **Enquiry form:** direct submit with PDF/DWG/image attachments once `ENQUIRY_ENDPOINT` in `assets/config.js` is set to the Apps Script web-app URL (code and deploy steps in `backend/enquiry-apps-script/`). Until then it falls back to mailto: the visitor's email app opens with a message to info@d3ddd.com filled in. Honeypot + 3-second minimum + rate limits; no keys or secrets. The client portal links are hidden until Supabase is set up. Payments go through https://paypal.me/imshoi.
 5. **Images:** `assets/img/drawings/*.svg` are original hand-drawn SVG line drawings (sofa, chair, table, bed, kitchen, vanity, staircase, elevation, tiles, cladding). They are generic illustrations, not D3DDD project work.
 6. **Content to confirm:** business address or area, trade licence name, prices for the other services.
 7. **Hosting/DNS:** see ../DEPLOY.md. Get approval before deploying or changing DNS.
@@ -25,7 +25,8 @@ index, services, marble, website-design, about, contact (enquiry form), thank-yo
 - Arabic pages live in `/ar/`, laid out right-to-left with the Tajawal font. Every page has a language switcher, hreflang tags (en-AE, ar-AE, x-default) and canonical links. `sitemap.xml` lists the alternate language URLs.
 - Content lives in `content.py`. `build.py` holds the layout, SEO tags and schema. The client portal pages are in `portal_pages.py` and are English only. Rebuild with `python3 build.py`.
 - Schema markup is in JSON-LD: ProfessionalService/LocalBusiness (city-level address only, with no street, ratings or reviews), Service with an AED 2,000 Offer for the website package, FAQPage on the home page, BreadcrumbList, WebSite and ContactPage. Each page also has Open Graph and Twitter tags (`assets/img/og-image.png`) and a geo meta tag (AE-DU).
-- **IndexNow:** `{KEY}.txt` at the site root is pending (no key file in the repo). When you have a key, `python3 scripts/place_indexnow_key.py KEY` writes it.
+- **IndexNow:** key file `5c8864352dd4479d9c49c28362e6bd08.txt` is live at the site root. After publishing, run `python3 scripts/indexnow_submit.py --since YYYY-MM-DD` (add `--dry-run` to preview). `build.py` sets each sitemap `<lastmod>` from git (`scripts/sitemap_lastmod.py`).
+- **GA4:** set `ANALYTICS_ID` in `contact_config.py` and rebuild. `assets/site.js` then sends `enquiry_submit`, `quote_request`, `mailto_click` and `whatsapp_click` with `service_type` and `emirate` where known.
 - **Owner SEO to-dos:**
   1. After going live, verify d3ddd.com in Google Search Console (DNS TXT record at GoDaddy) and submit https://d3ddd.com/sitemap.xml. Do the same in Bing Webmaster Tools.
   2. Create or claim a Google Business Profile with category "Drafting service" or "Architectural designer". If there is no public office, set it up as a service-area business covering Dubai, Abu Dhabi and Sharjah. Use the same name, email and website as the site.

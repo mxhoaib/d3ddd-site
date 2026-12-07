@@ -16,7 +16,7 @@ def build_pages(g):
         h=("Demo themes","Website demo themes for UAE contractors","Live sample websites by trade — pick a theme and we tailor it to your brand.") if en else ("نماذج التصاميم","نماذج مواقع للمقاولين في الإمارات","مواقع تجريبية مباشرة حسب التخصص — اختر النموذج ونخصصه لعلامتك التجارية.")
         return f'<section class="section" id="demos" aria-labelledby="demos-h"><div class="wrap"><p class="eyebrow">{h[0]}</p><h2 id="demos-h">{h[1]}</h2><p class="intro-gap">{h[2]}</p><div class="grid g4">{cards}</div></div></section>'
     def packages(lang):
-        en=lang=="en"; cur_default="cad" if en else "aed"
+        en=lang=="en"; cur_default="aed"
         tiers=[("Starter","البداية","599","1,200",["1-page website","Mobile-friendly","Contact form","SEO basics"],["موقع من صفحة واحدة","متوافق مع الجوال","نموذج تواصل","أساسيات SEO"],False),
                ("Business","الأعمال","999","2,000",["Up to 5 pages","Mobile-friendly","Contact form","SEO basics"],["حتى 5 صفحات","متوافق مع الجوال","نموذج تواصل","أساسيات SEO"],True),
                ("Premium","المميزة","1,799+","3,500+",["More pages & custom features","Mobile-friendly","Contact form","SEO basics"],["صفحات إضافية وميزات مخصصة","متوافق مع الجوال","نموذج تواصل","أساسيات SEO"],False)]
@@ -29,12 +29,12 @@ def build_pages(g):
                lab="Currency" if en else "العملة",cad="CAD (Canada)" if en else "CAD (كندا)",aed="AED (UAE)" if en else "AED (الإمارات)",
                dep="50% deposit upfront, balance on completion." if en else "دفعة مقدمة 50%، والباقي عند التسليم.",
                pay="Pay deposit via PayPal" if en else "ادفع العربون عبر PayPal",
-               sd="Shop drawings &amp; 3D renders" if en else "الرسومات التنفيذية والتصميم ثلاثي الأبعاد",q="Quoted per project" if en else "حسب المشروع",
-               sdp="Marble &amp; stone shop drawings, AutoCAD drafting, fit-out drawings and 3D renders, priced on scope." if en else "رسومات الرخام والحجر التنفيذية ومخططات أوتوكاد ورسومات التشطيبات والتصميم ثلاثي الأبعاد، بسعر حسب نطاق العمل.",
+               sd="Shop drawings &amp; 3D renders" if en else "الرسومات التنفيذية والتصميم ثلاثي الأبعاد",q='<span dir="ltr">AED 650</span> · single 3D render' if en else 'صورة ثلاثية الأبعاد واحدة · <span dir="ltr">650 AED</span>',
+               sdp="One 3D still render is AED 650, with 50% upfront. Marble &amp; stone shop drawings, AutoCAD drafting, fit-out drawings and further 3D views are priced on scope." if en else "صورة ثابتة واحدة ثلاثية الأبعاد بـ650 درهم، مع 50% مقدماً. رسومات الرخام والحجر التنفيذية ومخططات أوتوكاد ورسومات التشطيبات والصور الإضافية بسعر حسب نطاق العمل.",
                rq="Request a quote" if en else "اطلب عرض سعر",
                note="Payments are processed by PayPal. Please put your name or invoice reference in the PayPal note." if en else "تتم المدفوعات عبر PayPal. يرجى كتابة اسمك أو رقم الفاتورة في ملاحظة الدفع.")
         return f'''<section class="section alt" id="packages" aria-labelledby="pkg-h" data-cur="{cur_default}"><div class="wrap"><p class="eyebrow">{t["eye"]}</p><h2 id="pkg-h">{t["h"]}</h2>
-<div class="cur-toggle" role="group" aria-label="{t["lab"]}"><button type="button" data-set-cur="cad">{t["cad"]}</button><button type="button" data-set-cur="aed">{t["aed"]}</button></div>
+<div class="cur-toggle" role="group" aria-label="{t["lab"]}"><button type="button" data-set-cur="aed">{t["aed"]}</button><button type="button" data-set-cur="cad">{t["cad"]}</button></div>
 <div class="grid g3 mt-24">{cards}</div>
 <div class="actions actions-center"><a class="btn" href="{PP}" target="_blank" rel="noopener">{t["pay"]}</a><span class="muted">{t["dep"]}</span></div>
 <div class="card mt-28"><div class="b"><p class="eyebrow">{t["sd"]}</p><p class="price price-md">{t["q"]}</p><p>{t["sdp"]}</p><div class="actions mt-14"><a class="btn ghost" href="contact.html">{t["rq"]}</a></div></div></div>
@@ -91,7 +91,7 @@ def build_pages(g):
     faq_en = faq_en + home_faqs
     body = f'''
 <section class="hero" aria-labelledby="h1"><div class="hero-copy"><p class="eyebrow">🇦🇪 Dubai • Abu Dhabi • Sharjah • UAE</p>
-<h1 id="h1">Shop drawings &amp; 3D design in Dubai — ideas into <em>precise</em> spaces.</h1><span class="ar-touch" lang="ar">رسومات تنفيذية وتصميم ثلاثي الأبعاد في دبي</span>
+<h1 id="h1">Marble Shop Drawings, Fit-Out Drafting &amp; 3D Visualization in Dubai and the UAE</h1><span class="ar-touch" lang="ar">رسومات تنفيذية وتصميم ثلاثي الأبعاد في دبي</span>
 <p class="kicker">Architectural Design | Technical Drafting | Marble &amp; Stone | Estimation | 3D Visualization</p>
 <p class="lead">Your Technical Design Partner for Construction, Architecture and Interior Projects in the UAE. D3DDD prepares marble and stone shop drawings, architectural drafting, fit-out detailing, construction estimation and 3D visualization for contractors, fabricators, consultants and designers in Dubai and across the Emirates.</p>
 <div class="actions"><a class="btn" href="contact.html">Request a quote →</a><a class="btn ghost" href="services/">Explore services</a></div></div>
@@ -236,14 +236,16 @@ def build_pages(g):
     name="Contact"
     body = page_hero(L,"Get a quote — Dubai &amp; UAE","Contact D3DDD for shop drawings, drafting &amp; <em>3D rendering</em>","Send drawings, sketches, dimensions or requirements. We reply by email, in English or Arabic. <span lang=\"ar\" class=\"ar-touch\">تواصل معنا للحصول على عرض سعر</span>",name) + f'''
 <section class="section"><div class="wrap split split-start"><div>
-<form class="enquiry card card-pad" id="enquiry" data-u="info" data-d="d3ddd.com" name="enquiry" method="post" action="#enquiry">
-<p class="hp"><label>Leave empty <input name="company_website"></label></p>
-<div class="row"><div><label for="n">Name *</label><input id="n" name="name" required autocomplete="name"></div><div><label for="co">Company</label><input id="co" name="company" autocomplete="organization"></div></div>
-<div class="row"><div><label for="e">Email *</label><input id="e" name="email" type="email" required autocomplete="email"></div><div><label for="wa">WhatsApp (optional)</label><input id="wa" name="whatsapp" type="text" autocomplete="off" placeholder="Your WhatsApp, if you want a reply there"></div></div>
+<form class="enquiry card card-pad" id="enquiry" data-u="info" data-d="d3ddd.com" name="enquiry" method="post" action="#enquiry" enctype="multipart/form-data" novalidate>
+<p class="hp" aria-hidden="true"><label>Leave empty <input name="company_website" tabindex="-1" autocomplete="off"></label></p>
+<div class="row"><div><label for="n">Name *</label><input id="n" name="name" required maxlength="120" autocomplete="name"></div><div><label for="co">Company</label><input id="co" name="company" maxlength="160" autocomplete="organization"></div></div>
+<div class="row"><div><label for="e">Email *</label><input id="e" name="email" type="email" required maxlength="200" autocomplete="email"></div><div><label for="wa">WhatsApp (optional)</label><input id="wa" name="whatsapp" type="text" maxlength="60" autocomplete="off" placeholder="Your WhatsApp, if you want a reply there"></div></div>
 <div class="row"><div><label for="s">Required service *</label><select id="s" name="service" required><option value="" selected disabled>Select a service</option><option>Marble &amp; Stone Shop Drawings</option><option>Architectural Drafting</option><option>Fit-Out &amp; Joinery Drawings</option><option>3D Visualization</option><option>Estimation &amp; BOQ</option><option>Other</option></select></div><div><label for="loc">Project location *</label><select id="loc" name="location" required><option value="" selected disabled>Select an emirate</option><option>Dubai</option><option>Abu Dhabi</option><option>Sharjah</option><option>Ajman</option><option>Ras Al Khaimah</option><option>Umm Al Quwain</option><option>Fujairah</option></select></div></div>
-<label for="m">Project description *</label><textarea id="m" name="message" required placeholder="Scope, drawings you can send, and the deadline if you have one"></textarea>
-<p class="notice mt-14">This form does not upload files. Email drawings to {mail_link("#enquiry")}. Sending opens your email app with the enquiry filled in, and you can attach the PDF or DWG there.</p>
-<div class="actions mt-18"><button class="btn" type="submit">Send enquiry by email</button></div></form></div>
+<label for="m">Project description *</label><textarea id="m" name="message" required maxlength="5000" placeholder="Scope, drawings you can send, and the deadline if you have one"></textarea>
+<div class="attach" data-mode="direct" hidden><label for="f">Drawings or photos (optional)</label><input id="f" name="files" type="file" multiple accept=".pdf,.dwg,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp"><p class="hint">PDF, DWG, JPG, PNG or WEBP. Up to 5 files, 10 MB each, 15 MB in total. For bigger sets, send a download link in the description.</p><ul class="file-list" aria-live="polite"></ul></div>
+<p class="notice mt-14" data-mode="mailto">This form does not upload files yet. Email drawings to {mail_link("#enquiry")}. Sending opens your email app with the enquiry filled in, and you can attach the PDF or DWG there.</p>
+<div class="form-status" role="status" aria-live="polite" tabindex="-1" hidden></div>
+<div class="actions mt-18"><button class="btn" type="submit"><span data-mode="mailto">Send enquiry by email</span><span data-mode="direct" hidden>Send enquiry</span></button></div></form></div>
 <div><h2 class="h-contact">Direct contact</h2><ul class="check"><li>{mail_link("contact.html")}</li><li>{whatsapp_html("en")}</li><li><address class="postal">Dubai, United Arab Emirates</address></li></ul>
 <p class="social-line mt-14">D3DDD on <a href="{IG_URL}" rel="me noopener" target="_blank">Instagram</a> (@dubai3ddd). Shoaib Hussan on <a href="{LI_URL}" rel="me noopener" target="_blank">LinkedIn</a>.</p>
 </div></div></section>'''
@@ -354,13 +356,16 @@ def build_pages(g):
     name="تواصل معنا"
     body = page_hero(L,"اطلب عرض سعر — دبي والإمارات","تواصل مع D3DDD للرسومات التنفيذية ومخططات أوتوكاد و<em>التصميم ثلاثي الأبعاد</em>","أرسل المخططات أو الرسومات الأولية أو المقاسات أو المتطلبات، وسنرد عبر البريد بالعربية أو الإنجليزية.",name) + f'''
 <section class="section"><div class="wrap split split-start"><div>
-<form class="enquiry card card-pad" id="enquiry" data-u="info" data-d="d3ddd.com" name="enquiry-ar" method="post" action="#enquiry">
-<p class="hp"><label>اتركه فارغاً <input name="company_website"></label></p>
-<div class="row"><div><label for="n">الاسم *</label><input id="n" name="name" required autocomplete="name"></div><div><label for="p">الهاتف (اختياري)</label><input id="p" name="phone" type="tel" autocomplete="tel" dir="ltr"></div></div>
-<div class="row"><div><label for="e">البريد الإلكتروني *</label><input id="e" name="email" type="email" required autocomplete="email" dir="ltr"></div><div><label for="s">الخدمة</label><select id="s" name="service"><option>الرسم المعماري التنفيذي</option><option>التصميم المعماري</option><option>حساب الكميات والتقدير</option><option>تصميم ثلاثي الأبعاد / نمذجة</option><option>تطوير وتصميم المواقع</option><option>رسومات الرخام والحجر التنفيذية</option><option>أخرى</option></select></div></div>
-<label for="m">تفاصيل المشروع *</label><textarea id="m" name="message" required placeholder="نطاق العمل، الموقع (مثلاً دبي أو أبوظبي)، الموعد النهائي…"></textarea>
-<p class="notice mt-14">استخدم هذا النموذج. عند الإرسال يفتح تطبيق البريد مع التفاصيل حتى ترفق المخططات قبل خروج الرسالة. يمكنك أيضاً الكتابة إلى {mail_link("#enquiry")}.</p>
-<div class="actions mt-18"><button class="btn" type="submit">أرسل الاستفسار عبر البريد</button></div></form></div>
+<form class="enquiry card card-pad" id="enquiry" data-u="info" data-d="d3ddd.com" name="enquiry-ar" method="post" action="#enquiry" enctype="multipart/form-data" novalidate>
+<p class="hp" aria-hidden="true"><label>اتركه فارغاً <input name="company_website" tabindex="-1" autocomplete="off"></label></p>
+<div class="row"><div><label for="n">الاسم *</label><input id="n" name="name" required maxlength="120" autocomplete="name"></div><div><label for="co">الشركة</label><input id="co" name="company" maxlength="160" autocomplete="organization"></div></div>
+<div class="row"><div><label for="e">البريد الإلكتروني *</label><input id="e" name="email" type="email" required maxlength="200" autocomplete="email" dir="ltr"></div><div><label for="wa">واتساب (اختياري)</label><input id="wa" name="whatsapp" type="text" maxlength="60" autocomplete="off" dir="ltr" placeholder="إن أردت الرد عبر واتساب"></div></div>
+<div class="row"><div><label for="s">الخدمة المطلوبة *</label><select id="s" name="service" required><option value="" selected disabled>اختر الخدمة</option><option value="Marble &amp; Stone Shop Drawings">رسومات الرخام والحجر التنفيذية</option><option value="Architectural Drafting">الرسم المعماري التنفيذي</option><option value="Fit-Out &amp; Joinery Drawings">رسومات الفيت آوت والنجارة</option><option value="Architectural Design">التصميم المعماري</option><option value="Estimation &amp; BOQ">حساب الكميات والتقدير</option><option value="3D Visualization">تصميم ثلاثي الأبعاد / نمذجة</option><option value="Website">تطوير وتصميم المواقع</option><option value="Other">أخرى</option></select></div><div><label for="loc">موقع المشروع *</label><select id="loc" name="location" required><option value="" selected disabled>اختر الإمارة</option><option value="Dubai">دبي</option><option value="Abu Dhabi">أبوظبي</option><option value="Sharjah">الشارقة</option><option value="Ajman">عجمان</option><option value="Ras Al Khaimah">رأس الخيمة</option><option value="Umm Al Quwain">أم القيوين</option><option value="Fujairah">الفجيرة</option></select></div></div>
+<label for="m">تفاصيل المشروع *</label><textarea id="m" name="message" required maxlength="5000" placeholder="نطاق العمل، المخططات المتوفرة، الموعد النهائي…"></textarea>
+<div class="attach" data-mode="direct" hidden><label for="f">مخططات أو صور (اختياري)</label><input id="f" name="files" type="file" multiple accept=".pdf,.dwg,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp"><p class="hint">PDF أو DWG أو JPG أو PNG أو WEBP. حتى 5 ملفات، 10 ميغابايت لكل ملف و15 ميغابايت إجمالاً. للمجموعات الأكبر أضف رابط تنزيل في التفاصيل.</p><ul class="file-list" aria-live="polite"></ul></div>
+<p class="notice mt-14" data-mode="mailto">استخدم هذا النموذج. عند الإرسال يفتح تطبيق البريد مع التفاصيل حتى ترفق المخططات قبل خروج الرسالة. يمكنك أيضاً الكتابة إلى {mail_link("#enquiry")}.</p>
+<div class="form-status" role="status" aria-live="polite" tabindex="-1" hidden></div>
+<div class="actions mt-18"><button class="btn" type="submit"><span data-mode="mailto">أرسل الاستفسار عبر البريد</span><span data-mode="direct" hidden>أرسل الاستفسار</span></button></div></form></div>
 <div><h2 class="h-contact">تواصل مباشر</h2><ul class="check"><li>{mail_link("contact.html")}</li><li>{whatsapp_html("ar")}</li><li><address class="postal">Dubai, United Arab Emirates</address></li></ul>
 <p class="mt-12">العنوان: دبي، الإمارات العربية المتحدة. نخدم دبي وأبوظبي والشارقة وبقية الإمارات، دون عنوان شارع وبدون رقم هاتف.</p>
 <p class="social-line mt-14">D3DDD على <a href="{IG_URL}" rel="me noopener" target="_blank">إنستغرام</a> (@dubai3ddd). شعيب حسين على <a href="{LI_URL}" rel="me noopener" target="_blank">لينكدإن</a>.</p>

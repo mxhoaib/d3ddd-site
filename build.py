@@ -1,7 +1,7 @@
 # D3DDD static site generator (English + Arabic). Edit content here, then run: python3 build.py
 import html, json, os, re
 import site_search
-from contact_config import whatsapp_html, analytics_snippet, mail_link, social_links, business_node, area_served, sales_chat_css, sales_chat_js
+from contact_config import whatsapp_html, analytics_snippet, head_scripts, mail_link, social_links, business_node, area_served, sales_chat_css, sales_chat_js
 D = "https://d3ddd.com/"
 EMAIL = "info@d3ddd.com"
 BILINGUAL = ["index.html", "services.html", "marble.html", "website-design.html", "about.html", "contact.html"]
@@ -156,7 +156,7 @@ def head(lang, fn, title, desc, ld_nodes, noindex=False, bilingual=True, preload
     ) % (
         lang_attr, t["dir"], title, desc, robots, canon, alts,
         title, desc, canon, t["locale"], og_alt, og_tags,
-        title, desc, og_src, P, P, P, P, pre, extra_head, t["fonts"], t["fonts"], ld, analytics_snippet(),
+        title, desc, og_src, P, P, P, P, pre, extra_head, t["fonts"], t["fonts"], ld, head_scripts(),
     )
 
 def nav_href(lang, fn, h):
@@ -577,3 +577,4 @@ def Path_posts():
     return list(root.glob("*.md")) + list((root / "ar").glob("*.md"))
 
 write_llms()
+runpy.run_path("scripts/sitemap_lastmod.py", run_name="__main__")
