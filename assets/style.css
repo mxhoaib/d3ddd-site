@@ -187,3 +187,4 @@ html[dir=rtl] .search-path{text-align:right}
 @media(prefers-reduced-motion:reduce){
   .search-trigger,.search-word{transition:none}
 }
+.attach{margin-top:4px}.attach input[type=file]{padding:10px;cursor:pointer}.attach .hint{font-size:13px;color:var(--muted);margin-top:6px}.file-list{list-style:none;margin-top:6px;font-size:13px;color:var(--ink);overflow-wrap:anywhere}.file-list li{padding:2px 0}.form-status{margin-top:14px;padding:14px 18px;border-radius:10px;font-size:15px;border:1px solid var(--line);overflow-wrap:anywhere}.form-status:focus{outline:2px solid var(--gold)}.form-status.ok{background:#13261a;border-color:#2f6b43;color:#b8f0c8}.form-status.err{background:#2a1414;border-color:#7a3030;color:#ffc9c9}.form-status.pending{background:#221d13;border-color:#4a3d24;color:#e6d3a8}.form-status a{color:inherit;text-decoration:underline}button[disabled]{opacity:.6;cursor:progress}
